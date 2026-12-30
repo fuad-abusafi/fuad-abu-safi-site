@@ -146,5 +146,5 @@ not text.
 ## 5. Still outstanding
 
 - Mallathon 2026: exact date and finish time. Ramadan Virtual Run 2023: time.
-- 2026 placings for Ayla, Amman, Tall Al-Rumman and the Dead Sea 10K.
+- 2026 placing for Tall Al-Rumman; age-group placing for the Dead Sea 10K.
 - The sponsorship DOCX files still say Valencia 2026; it was 2025.
