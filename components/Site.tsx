@@ -4,6 +4,7 @@ import { getDict } from "@/lib/dict";
 import Pic from "./Pic";
 import Ridge from "./Ridge";
 import RaceLog from "./RaceLog";
+import Films from "./Films";
 
 const LINKS: Record<string, string> = {
   podcast: PROFILE.podcast, strava: PROFILE.strava,
@@ -20,12 +21,16 @@ export default function Site({ lang }: { lang: Lang }) {
 
       <nav className="nav" aria-label={d.nav.profile}>
         <div className="nav-in">
-          <span className="nav-mark">{ar ? PROFILE.nameAr : PROFILE.name}</span>
+          <a className="nav-mark" href="#main">
+            <img src="/brand/vanguard-mark-light.svg" alt="" width={21} height={28} />
+            {ar ? PROFILE.nameAr : PROFILE.name}
+          </a>
           <span className="nav-coord">{d.coord}</span>
           <div className="nav-links">
             <a href="#about">{d.nav.profile}</a>
             <a href="#results">{d.nav.results}</a>
             <a href="#log">{d.nav.log}</a>
+            <a href="#films">{d.nav.films}</a>
             <a href="#media">{d.nav.media}</a>
             <a href="#partner">{d.nav.partner}</a>
             <Link className="langbtn" href={d.otherHref} hrefLang={ar ? "en" : "ar"}
@@ -45,10 +50,11 @@ export default function Site({ lang }: { lang: Lang }) {
                   <span className="dot" /><span className="tag">{d.hero.eyebrow}</span>
                   <span className="tag tag-ink">{d.hero.badge}</span>
                 </div>
-                <h1 className="hero-name">{d.hero.name1}<br />{d.hero.name2}</h1>
+                <h1 className="hero-name">{d.hero.name1} {d.hero.name2}</h1>
                 <p className="hero-role">{d.hero.role}</p>
+                <p className="hero-line">{d.hero.lineA} <em>{d.hero.lineB}</em></p>
                 <p className="hero-lede">
-                  <strong>2:50:57</strong> {d.hero.ledeA} <strong>1:19:15</strong> {d.hero.ledeB}{" "}
+                  <strong>2:50:58</strong> {d.hero.ledeA} <strong>1:19:15</strong> {d.hero.ledeB}{" "}
                   {d.hero.lede}
                 </p>
                 <div className="hero-btns">
@@ -181,8 +187,20 @@ export default function Site({ lang }: { lang: Lang }) {
           </div>
         </section>
 
+        {/* ── FILMS ── */}
+        <section className="sec" id="films">
+          <div className="shell">
+            <div className="sec-head">
+              <span className="tag">{d.films.tag}</span>
+              <h2 className="sec-title">{d.films.title1}<br />{d.films.title2}</h2>
+              <p className="sec-sub">{d.films.sub}</p>
+            </div>
+            <Films d={d.films} lang={lang} />
+          </div>
+        </section>
+
         {/* ── MEDIA ── */}
-        <section className="sec" id="media">
+        <section className="sec sec-alt" id="media">
           <div className="shell">
             <div className="sec-head">
               <span className="tag">{d.media.tag}</span>
@@ -203,7 +221,7 @@ export default function Site({ lang }: { lang: Lang }) {
         </section>
 
         {/* ── PARTNER ── */}
-        <section className="sec sec-alt" id="partner">
+        <section className="sec" id="partner">
           <div className="shell">
             <div className="sec-head">
               <span className="tag">{d.partner.tag}</span>

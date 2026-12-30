@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { SITE_URL, PROFILE, STATS, RACES, type Lang } from "./content";
+import { SITE_URL, PROFILE, STATS, RACES, NEXT_RACE, type Lang } from "./content";
 
 const OG = `${SITE_URL}/photos/hero-1200.jpg`;
 
@@ -7,7 +7,7 @@ const COPY = {
   en: {
     title: "Fuad Abu Safi — Endurance Athlete | Marathon & Trail Runner, Amman Jordan",
     short: "Fuad Abu Safi — Endurance Athlete",
-    desc: "Fuad Abu Safi is an endurance runner from Amman, Jordan. 2:50:57 marathon, 1:19:15 half marathon, winner of the 12th Rum International Marathon at Wadi Rum and third overall at AlUla Ultra Trail. Full race record, photography and sponsorship packages.",
+    desc: "Fuad Abu Safi is an endurance runner from Amman, Jordan. 2:50:58 marathon, 1:19:15 half marathon, winner of the 12th Rum International Marathon at Wadi Rum and third overall at AlUla Ultra Trail. Full race record, photography and sponsorship packages.",
     keywords: [
       "Fuad Abu Safi", "Jordanian marathon runner", "endurance athlete Jordan",
       "trail runner Amman", "Jordan ultra trail runner", "sub 3 hour marathon Jordan",
@@ -18,7 +18,7 @@ const COPY = {
   ar: {
     title: "فؤاد أبو صافي — عدّاء مسافات طويلة | ماراثون وسباقات جبلية، عمّان الأردن",
     short: "فؤاد أبو صافي — عدّاء مسافات طويلة",
-    desc: "فؤاد أبو صافي عدّاء مسافات طويلة من عمّان، الأردن. ماراثون في 2:50:57 ونصف ماراثون في 1:19:15، بطل ماراثون وادي رم الدولي الثاني عشر والثالث عموماً في سباق العلا الجبلي. السجل الكامل للسباقات وباقات الرعاية.",
+    desc: "فؤاد أبو صافي عدّاء مسافات طويلة من عمّان، الأردن. ماراثون في 2:50:58 ونصف ماراثون في 1:19:15، بطل ماراثون وادي رم الدولي الثاني عشر والثالث عموماً في سباق العلا الجبلي. السجل الكامل للسباقات وباقات الرعاية.",
     keywords: [
       "فؤاد أبو صافي", "عداء أردني", "ماراثون الأردن", "سباقات جبلية الأردن",
       "عداء مسافات طويلة", "ماراثون وادي رم", "سباق العلا الجبلي",
@@ -122,12 +122,12 @@ export function buildJsonLd(lang: Lang) {
     sameAs: [PROFILE.strava, PROFILE.instagram, PROFILE.utmb, PROFILE.itra],
     knowsAbout: [
       "Marathon running", "Trail running", "Ultra-trail running",
-      "Endurance training", "Software performance engineering",
+      "Endurance training",
     ],
     award: [
       "1st overall — 12th Rum International Marathon, Wadi Rum (2025)",
       "3rd overall — AlUla Ultra Trail, Elephant Rock, Saudi Arabia (2025)",
-      "Sub-3 marathon debut — Valencia Marathon 2:50:57 (2025)",
+      "Sub-3 marathon debut — Valencia Marathon 2:50:58 (2025)",
       "Half marathon personal best 1:19:15 — Ayla Red Sea (2024)",
     ],
   };
@@ -156,15 +156,15 @@ export function buildJsonLd(lang: Lang) {
 
   const nextRace = {
     "@type": "SportsEvent",
-    name: "TCS Amsterdam Marathon 2026",
-    startDate: "2026-10-18",
+    name: NEXT_RACE.name,
+    startDate: NEXT_RACE.iso,
     eventStatus: "https://schema.org/EventScheduled",
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-    sport: "Marathon",
+    sport: "Half marathon",
     location: {
       "@type": "Place",
-      name: "Amsterdam, Netherlands",
-      address: { "@type": "PostalAddress", addressLocality: "Amsterdam", addressCountry: "NL" },
+      name: "Berlin, Germany",
+      address: { "@type": "PostalAddress", addressLocality: "Berlin", addressCountry: "DE" },
     },
     attendee: { "@id": `${SITE_URL}/#person` },
   };
@@ -181,9 +181,9 @@ export function buildJsonLd(lang: Lang) {
       item: {
         "@type": "SportsEvent",
         name: isAr ? r.nA : r.n,
-        sport: r.t === "Trail" ? "Trail running" : "Road running",
-        startDate: r.d,
-        organizer: { "@type": "Organization", name: isAr ? r.oA : r.o },
+        sport: r.t === "Trail" ? "Trail running" : r.t === "Road" ? "Road running" : "Multisport",
+        startDate: r.iso,
+        ...(r.o !== "—" ? { organizer: { "@type": "Organization", name: isAr ? r.oA : r.o } } : {}),
         attendee: { "@id": `${SITE_URL}/#person` },
       },
     })),

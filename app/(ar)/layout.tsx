@@ -4,7 +4,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import "../fonts";
 
 export const metadata: Metadata = buildMetadata("ar");
-export const viewport: Viewport = { themeColor: "#EDE7DC", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#131519", width: "device-width", initialScale: 1 };
 
 // A separate root layout so the Arabic page ships lang="ar" dir="rtl" on the
 // <html> element itself — Google uses that to decide which language queries
