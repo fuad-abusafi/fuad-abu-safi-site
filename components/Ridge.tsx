@@ -43,10 +43,10 @@ export default function Ridge({ labels }: { labels: { petra: string; sea: string
     const dot = (px: number, py: number, r: number) =>
       svg.appendChild(mk("circle", { class: "ridge-pk", cx: px, cy: py, r }));
 
-    const i790 = ELEV.indexOf(790), i722 = ELEV.indexOf(722), i553 = ELEV.indexOf(553);
+    const i790 = ELEV.indexOf(790), i722 = ELEV.indexOf(722), i531 = ELEV.indexOf(531);
     dot(pts[i790][0], pts[i790][1], 4); put(pts[i790][0], pts[i790][1] - 10, labels.petra, "rl-b");
     dot(pts[i722][0], pts[i722][1], 3); put(pts[i722][0], pts[i722][1] - 10, `722 ${labels.unit}`, "rl-sm");
-    dot(pts[i553][0], pts[i553][1], 3); put(pts[i553][0], pts[i553][1] - 10, `553 ${labels.unit}`, "rl-sm");
+    dot(pts[i531][0], pts[i531][1], 3); put(pts[i531][0], pts[i531][1] - 10, `531 ${labels.unit}`, "rl-sm");
 
     const sl = document.createElement("span");
     sl.className = "rl rl-base"; sl.textContent = labels.sea;

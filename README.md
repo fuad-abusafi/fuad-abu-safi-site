@@ -19,7 +19,7 @@ Canonical URLs, the sitemap and the structured data all read one constant.
 Open `lib/content.ts` and set:
 
 ```ts
-export const SITE_URL = "https://fuad.run";
+export const SITE_URL = "https://www.fuad.run";
 ```
 
 Or set `NEXT_PUBLIC_SITE_URL` in your host's environment variables.
@@ -67,7 +67,7 @@ selling something.
   don't compete with each other
 - `sitemap.xml` and `robots.txt` generated at build
 - Schema.org JSON-LD: `Person`, `WebSite`, `WebPage`, `SportsEvent` for
-  Amsterdam, and an `ItemList` of all 24 race results
+  the next race (`NEXT_RACE`), and an `ItemList` of every race result
 - Open Graph + Twitter cards so shared links show the Valencia photo
 - Correct `<html lang>` and `dir` per language (separate root layouts)
 - Semantic HTML: one `<h1>` per page, ordered headings, `figure`,
@@ -117,14 +117,20 @@ competitive long-tail terms in 3-6 months.
 
 ### Adding a race
 Add an entry to `RACES` in `lib/content.ts` (newest first) with both English
-and Arabic fields. Then update `STATS` and the `All · 24` filter label in
-`lib/dict.ts`.
+and Arabic fields. Totals, year filters, the elevation chart and the race count
+all update from that list.
 
 ### Adding a photo
 1. Put the JPEG in `public/photos/`
 2. Run `node scripts/images.mjs` to generate the sized WebP/JPEG variants
    and refresh `lib-image-manifest.json`
 3. Reference it with `<Pic name="your-name" ... />`
+
+The file name must not end in a number (`-2026.jpg` is skipped as a resized copy).
+
+### Adding a video
+Put `name.mp4` (720 px wide, H.264) and a poster `name.jpg` in `public/videos/`, then
+add it to `FILMS` (with sound) or `CLIPS` (silent finish lines) in `lib/content.ts`.
 
 ### Arabic typography — important
 Arabic letters join. **Letter-spacing must stay 0 in Arabic.** The rule
@@ -139,9 +145,6 @@ not text.
 
 ## 5. Still outstanding
 
-- Four races show a dash for finish time (Umm El Jimmal, Tall Al-Rumman,
-  Dead Sea Duathlon 2025, Cross Country 2025) — the source values were
-  unreadable and were left blank rather than published wrong.
-- Bromine Amman Marathon 2025 was dated `17/10/2024` in the spreadsheet,
-  almost certainly a typo. The site shows Oct 2025.
+- Mallathon 2026: exact date and finish time. Ramadan Virtual Run 2023: time.
+- 2026 placings for Ayla, Amman, Tall Al-Rumman and the Dead Sea 10K.
 - The sponsorship DOCX files still say Valencia 2026; it was 2025.
